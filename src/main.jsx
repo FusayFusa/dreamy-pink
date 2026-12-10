@@ -1,0 +1,16 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource/katibeh/arabic-400.css";
+import "@fontsource/katibeh/latin-400.css";
+import "@fontsource/scheherazade-new/arabic-400.css";
+import "@fontsource/scheherazade-new/arabic-600.css";
+import "@fontsource/scheherazade-new/latin-400.css";
+import "@fontsource/scheherazade-new/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-300.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
+import "@fontsource/pinyon-script/latin-400.css";
+import App from "./App.jsx";
+import "./styles.css";
+createRoot(document.getElementById("root")).render(<App />);

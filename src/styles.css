@@ -1,0 +1,277 @@
+:root{
+  --ivory:#fdf5f2; --rose:#f2c7d2; --line:#ecc6d0;
+  --plum:#5d3a52; --plum2:#8d6580; --accent:#c9879f; --btn:#a2607c;
+  --head:"Katibeh","Scheherazade New",serif; --body:"Scheherazade New","Noto Naskh Arabic",serif;
+}
+*{box-sizing:border-box;margin:0;letter-spacing:0!important;font-style:normal!important}
+body{font-family:var(--body);background:#f6e3e6;color:var(--plum);font-size:20px;line-height:2}
+button{font:inherit}
+img{max-width:100%}
+.gold{color:var(--plum)}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.5}
+.deco{display:block;margin:0 auto;mix-blend-mode:multiply;height:auto;pointer-events:none}
+.cl{mix-blend-mode:multiply;position:absolute;pointer-events:none}
+
+/* ---------- ribbon cover: the bow opens ---------- */
+.cover{position:fixed;inset:0;z-index:20;overflow:hidden;background:#f8f4ea;transition:background .8s .35s}
+.cover.opening{background:transparent;pointer-events:none}
+.half{position:absolute;inset:0;background:url(/art/cover.jpg) center/auto 100% no-repeat;transition:transform 1.9s cubic-bezier(.55,0,.25,1) .15s,opacity 1.5s .35s;will-change:transform}
+.half.l{clip-path:inset(0 50% 0 0);transform-origin:50% 66%}
+.half.r{clip-path:inset(0 0 0 50%);transform-origin:50% 66%}
+.opening .half.l{transform:translateX(-62%) rotate(-14deg);opacity:0}
+.opening .half.r{transform:translateX(62%) rotate(14deg);opacity:0}
+.knot{position:absolute;left:50%;top:33.6%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;pointer-events:none;animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 #ffffff00}50%{box-shadow:0 0 26px 10px #ffffffcc,0 0 0 14px #ffffff55}}
+.opening .knot{animation:none;opacity:0;transition:opacity .3s}
+.hint{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-size:1.3rem;color:#8d5a73;transition:opacity .4s}
+.opening .hint{opacity:0}
+.cover-hit{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer}
+.cover-hit:focus-visible{outline:2px solid var(--plum);outline-offset:-8px}
+
+/* ---------- page: pink clouds as the background ---------- */
+.invite{max-width:460px;margin:0 auto;min-height:100dvh;opacity:0;transition:opacity 1.2s;overflow-x:clip;position:relative;
+  background:#fdf4f1 url(/art/clouds-bg.jpg) 0 0/100% auto repeat-y}
+.invite.visible{opacity:1}
+.invite>*{position:relative}
+.music{position:fixed;top:14px;left:14px;z-index:15;width:42px;height:42px;border-radius:50%;border:1px solid var(--accent);background:#fffafacc;color:var(--plum);font-size:1.2rem;cursor:pointer;backdrop-filter:blur(6px)}
+.balloon-track{position:absolute!important;top:0;bottom:0;right:4px;width:78px;pointer-events:none;z-index:6}
+.balloon-sticky{position:sticky;top:38vh;height:0}
+.balloon-sticky img{width:64px;filter:drop-shadow(0 6px 6px #a2607c40);will-change:transform}
+
+/* hero: names inside the mirror */
+.royal{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1rem}
+.bism{font-size:1.2rem;color:var(--plum2)}
+.bism.top{margin-bottom:.4rem}
+.mirror{position:relative;width:min(100%,430px)}
+.mirror img{display:block;width:100%;mix-blend-mode:multiply}
+.mirror-text{position:absolute;left:48.8%;top:45%;transform:translate(-50%,-50%);width:48%}
+.mirror h1{display:flex;flex-direction:column;align-items:center;font-size:4.2rem;line-height:1.15;color:var(--plum)}
+.mirror h1 em{font-family:var(--body);font-size:1.3rem;line-height:1.2;color:var(--accent)}
+.date-n{font-family:var(--head);font-size:1.9rem;color:var(--plum);direction:ltr;letter-spacing:.14em!important;margin-top:.2rem}
+.rule{display:block;width:90px;height:1px;background:var(--line);margin:.9rem auto}
+
+/* sections */
+.sec{padding:3rem 1.4rem;text-align:center}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1s}
+.reveal.in{opacity:1;transform:none}
+.head{margin:1rem 0 1.2rem}
+.eyebrow{font-size:1.1rem;color:var(--plum2)}
+.head h2{font-size:2.8rem;color:var(--plum);line-height:1.3}
+.sec p{margin:.5rem 0}
+.soft{color:var(--plum2)}
+
+/* clean details and countdown — no card backgrounds */
+.facts,.count div{
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+
+/* printed card, rising out of the open book */
+.book{width:94%;margin-bottom:-1.2rem;position:relative;z-index:0}
+.tabs{display:flex;justify-content:center;gap:.5rem;margin:0 0 1rem;position:relative;z-index:1}
+.tabs button{background:#fffafa;border:1px solid var(--accent);color:var(--plum);padding:.05rem 1.2rem;border-radius:999px;cursor:pointer;font-size:1.1rem;transition:background .3s,color .3s}
+.tabs button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.tabs button:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+.paper{position:relative;z-index:1;border-radius:6px;padding:12px;color:var(--plum);animation:flip .6s}
+@keyframes flip{from{opacity:0;transform:translateY(12px)}}
+.paper-frame{border:1px solid var(--rose);outline:1px solid #f2c7d299;outline-offset:-6px;padding:2.2rem 1.2rem;border-radius:2px}
+.paper .bism{color:var(--plum2)}
+.paper .front{display:flex;flex-direction:column;align-items:center;min-height:360px;justify-content:center}
+.names{font-size:4.2rem;display:flex;flex-direction:column;align-items:center;line-height:1.15;margin:.3rem 0}
+.names i{font-family:var(--body);font-size:1.3rem;line-height:1.2;color:var(--accent)}
+.names.sm{font-size:3rem;flex-direction:row;gap:.8rem;justify-content:center}
+.paper .num{font-family:var(--head);font-size:1.8rem;direction:ltr;color:var(--plum2);letter-spacing:.14em!important}
+.paper .back p{margin:.1rem 0;font-size:1.2rem;line-height:1.85}
+.paper .back .intro{font-family:var(--head);font-size:1.9rem;margin-top:.4rem;line-height:1.5}
+.paper .par{margin:.5rem 0;font-weight:600}
+.paper .gw{color:var(--plum2)}
+.paper .dt{font-weight:600}
+.paper .bless{color:var(--plum2);margin-top:.8rem}
+
+/* letter */
+.letter{padding-top:1rem}
+.arch{width:calc(100% + 2.8rem);max-width:none;margin:0 -1.4rem -1.4rem}
+.letter p{font-size:1.3rem}
+.sig{font-family:var(--head);font-size:2.6rem;margin-top:1rem!important;line-height:1.4}
+.feather{width:34%;margin-top:.2rem}
+
+/* reception: one card + calendar */
+.candle{width:44%}
+.facts{display:block;margin:1rem 0 1.2rem;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
+.facts div{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{font-size:1rem;color:var(--plum2);line-height:1.6}
+.facts dd{font-size:1.35rem;font-weight:600;line-height:1.7}
+.cal{border-radius:16px;padding:1rem 1rem 1.2rem}
+.cal-title{font-family:var(--head);font-size:2rem;margin:0 0 .2rem!important;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-size:1.15rem;line-height:2.2}
+.grid b{color:var(--plum2);font-size:1rem;font-weight:600}
+.grid .hit{background:var(--btn);color:#fff;font-weight:600;border-radius:50%}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.3rem 1.8rem;font-size:1.2rem;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#fffafa;border:1px solid var(--accent);color:var(--plum);margin-top:1.2rem}
+.btn:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+
+/* countdown: the carriage */
+/* countdown: the carriage */
+.carriage {
+  display: block;
+  width: 100%;
+  margin: 0 auto 1.2rem;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  filter: sepia(12%) contrast(90%);
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 72% at 50% 50%,
+    #000 45%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 75% 72% at 50% 50%,
+    #000 45%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+}
+
+.count {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+}
+
+.count div {
+  width: 78px;
+  padding: .4rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.count b {
+  display: block;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1.4;
+  color: var(--plum);
+  font-variant-numeric: tabular-nums;
+}
+
+.count small {
+  font-size: 1.05rem;
+  color: var(--plum2);
+  line-height: 1.4;
+  display: block;
+  margin-bottom: .2rem;
+}
+/* footer */
+.foot{text-align:center;padding:1.6rem 1.6rem 4.5rem}
+.bouquet{width:68%}
+.foot .bless{font-family:var(--head);font-size:2.4rem;margin:.4rem 0 0;line-height:1.5}
+.foot .sig{margin-top:0!important}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.opening .half.l{transform:translateX(-62%)}.opening .half.r{transform:translateX(62%)}.reveal{opacity:1;transform:none}}
+
+.letter .sig{font-size:2.8rem}
+.carriage{-webkit-mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 58% 56% at 50% 50%,#000 72%,transparent 100%)}
+
+/* printed card on pink toile paper */
+.paper{position:relative;z-index:1;border-radius:6px;padding:12px;color:var(--plum);background:linear-gradient(#fffcf7d9,#fffcf7d9),url(/art/toile.jpg) center/cover;border:1px solid var(--line);box-shadow:0 14px 34px #b0506c22,0 2px 5px #b0506c14}
+.paper-frame{padding:2rem 1.2rem}
+.book{margin-bottom:-1rem}
+/* hand mirror holding the signature */
+.hand-mirror{position:relative;width:74%;margin:1rem auto 0}
+.hand-mirror img{display:block;width:100%}
+.mirror-sig{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);width:48%;margin:0!important;font-family:var(--head);font-size:2.6rem;line-height:1.3;color:var(--plum)}
+.candle{width:34%}
+.feather{width:30%;margin:1rem auto 0}
+.letter .mirror-sig{font-size:2.5rem;line-height:1.25}
+.paper .back .intro{font-size:2.2rem;margin:.6rem 0 .8rem}.paper .par p{font-size:1.4rem;line-height:1.9}.paper-frame{padding:2.4rem 1.2rem}
+
+/* families written on the pages of the open book */
+.fam-sec{padding-bottom:2rem}
+.family .intro{font-family:var(--head);font-size:2.8rem;line-height:1.4;margin:.2rem 0 .6rem}
+
+/* Families positioned on the open book pages */
+.book-wrap {
+  position: relative;
+  width: 114%;
+  margin: 0 -7%;
+}
+
+.book-wrap img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.pg {
+  position: absolute;
+  top: 17%;
+  height: 49%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: .35rem;
+}
+
+.pg.r {
+  left: 57%;
+  width: 25%;
+}
+
+.pg.l {
+  left: 20%;
+  width: 25%;
+}
+
+.pg p {
+  margin: 0 !important;
+  font-size: .95rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.pg.l{left:28%;width:21%}.pg.r{left:56.5%;width:28%}.pg p{font-size:.95rem;line-height:1.6}
+
+
+/* Keep the open-book artwork, but remove family names from its pages */
+.book-wrap .pg {
+  display: none !important;
+}
+/* Family names below the open book */
+.family-names {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+  margin: -0.5rem auto 1rem;
+  text-align: center;
+}
+
+.family-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.family-side p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  font-weight: 600;
+  color: var(--plum);
+  margin: 0 !important;
+}
+
+/* No names positioned on the book */
+.pg {
+  display: none !important;
+}

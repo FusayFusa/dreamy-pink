@@ -1,0 +1,27 @@
+{
+  "name": "wedding-invite",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/aref-ruqaa": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/el-messiri": "^5.3.1",
+    "@fontsource/katibeh": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "@fontsource/scheherazade-new": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}
