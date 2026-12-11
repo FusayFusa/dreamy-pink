@@ -264,11 +264,12 @@ h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.5}
 }
 
 .family-side p {
-  font-size: 1.15rem;
+  font-size: clamp(.85rem, 3.5vw, 1.15rem);
   line-height: 1.8;
   font-weight: 600;
   color: var(--plum);
   margin: 0 !important;
+  white-space: nowrap;
 }
 
 /* No names positioned on the book */

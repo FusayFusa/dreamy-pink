@@ -186,8 +186,10 @@ function PrintedCard() {
       {/* Families' names below the book */}
       <div className="family-names">
         <div className="family-side">
-          {p.groomParents.map((l) => (
-            <p key={l}>{l}</p>
+          {p.groomParents.map((l, i) => (
+            <p key={l} className={i === 0 ? "long-name" : ""}>
+              {l}
+            </p>
           ))}
         </div>
 
