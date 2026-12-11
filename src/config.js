@@ -63,7 +63,7 @@ paragraphs: [
     timeLabel: "الساعة",
     timeValue: "الرابعة مساءً (16:00)",
     venueLabel: "قاعة الاستقبال",
-    venueValue: "قاعة ريلاكس بريستيج — بنزرت",
+    venueValue: "Salle Relax ¨Prestige¨, Bizerte, Tunisia",
     mapLabel: "عرض الموقع على الخريطة",
     mapUrl: "https://maps.google.com/?q=Relax+Prestige+Bizerte",
     calendarTitle: "ديسمبر 2026",
