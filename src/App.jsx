@@ -237,7 +237,6 @@ export default function App() {
 
         {/* ROYAL INTRO — names in the mirror, French-style typographic frame */}
         <header className="royal">
-          <p className="fr kicker" dir="ltr">{H.kicker}</p>
           <p className="bism top">{C.printedCard.bismillah}</p>
           <div className="mirror">
             <img src="/art/mirror.jpg" alt="" />

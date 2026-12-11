@@ -18,7 +18,6 @@ export const CONFIG = {
 
   // الصفحة الأولى
   hero: {
-    kicker: "حفل زفاف",
     latinNames: "كريم و سمر",
     weekday: "السبت",
     day: "26",
