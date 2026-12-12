@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import CONFIG from "./config.js";
 
 const C = CONFIG;
@@ -15,9 +15,17 @@ function useReveal() {
   }, [el]);
   return [setEl, seen];
 }
-function Section({ className = "", children }) {
+
+/* The section owns its background (always visible, so the colour blend never flickers);
+   only the inner content fades in. `decor` = background layers (castle, columns, garland). */
+function Section({ className = "", decor = null, children }) {
   const [ref, seen] = useReveal();
-  return <section ref={ref} className={`sec reveal ${seen ? "in" : ""} ${className}`}>{children}</section>;
+  return (
+    <section ref={ref} className={`sec ${className}`}>
+      {decor}
+      <div className={`inner reveal ${seen ? "in" : ""}`}>{children}</div>
+    </section>
+  );
 }
 function Head({ eyebrow, title }) {
   return (
@@ -31,11 +39,20 @@ function Head({ eyebrow, title }) {
 function Bidi({ text }) {
   return text.split(/(\([\d:]+\))/).map((t, i) => (/^\([\d:]+\)$/.test(t) ? <bdi key={i} dir="ltr">{t}</bdi> : t));
 }
+/* Pass a name with its extension ("book.jpg"), or without ("cloud") and it tries png → jpg → jpeg → webp. */
+const EXTS = ["png", "jpg", "jpeg", "webp"];
 function Deco({ file, className = "" }) {
-  return <img className={`deco ${className}`} src={`/art/${file}`} alt="" aria-hidden="true" />;
+  const hasExt = /\.\w+$/.test(file);
+  const [i, setI] = useState(0);
+  if (!hasExt && i >= EXTS.length) return null;
+  const src = hasExt ? `/art/${file}` : `/art/${file}.${EXTS[i]}`;
+  return <img className={`deco ${className}`} src={src} alt="" aria-hidden="true" onError={() => !hasExt && setI(i + 1)} />;
 }
 function Orn() {
   return <span className="rule" aria-hidden="true" />;
+}
+function Garland({ className = "" }) {
+  return <Deco file="garland.png" className={`garland ${className}`} />;
 }
 
 /* ---------- music: file if provided, otherwise a dreamy generated pad + music-box ---------- */
@@ -169,30 +186,24 @@ function Cover({ onOpen, opening }) {
   );
 }
 
-/* ---------- printed card with tabs ---------- */
+/* ---------- printed card: open book + families ---------- */
 function PrintedCard() {
   const p = C.printedCard;
 
   return (
     <div className="family">
-      <p className="bism">{p.bismillah}</p>
       <p className="intro">{p.intro}</p>
 
-      {/* Open book without names */}
       <div className="book-wrap">
         <img src="/art/book.jpg" alt="" />
       </div>
 
-      {/* Families' names below the book */}
       <div className="family-names">
         <div className="family-side">
           {p.groomParents.map((l, i) => (
-            <p key={l} className={i === 0 ? "long-name" : ""}>
-              {l}
-            </p>
+            <p key={l} className={i === 0 ? "long-name" : ""}>{l}</p>
           ))}
         </div>
-
         <div className="family-side">
           {p.brideParents.map((l) => (
             <p key={l}>{l}</p>
@@ -200,9 +211,7 @@ function PrintedCard() {
         </div>
       </div>
 
-      <p className="invite-line">
-        لدعوتكم لحضور حفل زفاف ابنيهما
-      </p>
+      <p className="invite-line">لدعوتكم لحضور حفل زفاف ابنيهما</p>
     </div>
   );
 }
@@ -237,31 +246,39 @@ export default function App() {
       <main className={`invite ${opening ? "visible" : ""}`}>
         <button className="music" onClick={music.toggle} aria-label="الموسيقى" aria-pressed={music.on}>{music.on ? "♪" : "♪̸"}</button>
 
-        {/* ROYAL INTRO — names in the mirror, French-style typographic frame */}
+        {/* 1 · blush sky — names in the mirror */}
         <header className="royal">
-          <p className="bism top">{C.printedCard.bismillah}</p>
+          <div className="arch-wrap">
+            <Deco file="arch.jpg" className="arch" />
+            <p className="bism">{C.printedCard.bismillah}</p>
+          </div>
           <div className="mirror">
             <img src="/art/mirror.jpg" alt="" />
             <div className="mirror-text">
               <h1><span>{C.bride}</span><em>و</em><span>{C.groom}</span></h1>
             </div>
           </div>
-          <p className="fr cue" dir="ltr" aria-hidden="true"><i />{H.scroll}</p>
+          <p className="cue" dir="ltr" aria-hidden="true"><i />{H.scroll}</p>
         </header>
 
-        <Section className="fam-sec"><PrintedCard /></Section>
-
-        <Section className="letter">
-          <Deco file="arch.jpg" className="arch" />
-          <Head eyebrow={C.welcomeLetter.eyebrow} title={C.welcomeLetter.title} />
-          {C.welcomeLetter.paragraphs.map((t) => <p key={t}>{t}</p>)}
-          <div className="hand-mirror">
-            <img src="/art/hand_mirror.png" alt="" />
-          </div>
+        {/* 2 · blush → sage mint — the open window, the book, the families */}
+        <Section className="fam-sec t-mint">
+          <Deco file="window.png" className="window" />
+          <PrintedCard />
         </Section>
 
-        <Section className="reception">
-          <Deco file="candle.png" className="candle" />
+        {/* 3 · sage mint → rose — the pink door opens on the letter */}
+        <Section className="letter t-rose">
+          <Deco file="door.png" className="door" />
+          <Head eyebrow={C.welcomeLetter.eyebrow} title={C.welcomeLetter.title} />
+          {C.welcomeLetter.paragraphs.map((t) => <p key={t}>{t}</p>)}
+        </Section>
+
+        {/* 4 · rose → lilac dusk — columns, candle, the details */}
+        <Section
+          className="reception t-dusk"
+        >
+          <Deco file="candelabra" className="candelabra" />
           <Head eyebrow={C.reception.eyebrow} title={C.reception.title} />
           <dl className="facts">
             {[[C.reception.dateLabel, C.reception.dateValue], [C.reception.timeLabel, C.reception.timeValue], [C.reception.venueLabel, C.reception.venueValue]].map(([k, v]) => (
@@ -270,20 +287,24 @@ export default function App() {
           </dl>
         </Section>
 
-        <Section className="count-sec">
+        {/* 5 · lilac → misty sky → pink cloud — the castle and the countdown */}
+        <Section className="count-sec t-sky" decor={<Deco file="carriage.jpg" className="carriage-bg" />}>
           <Head eyebrow={C.countdown.eyebrow} title={C.countdown.title} />
-          <Deco file="carriage.jpg" className="carriage" />
           <div className="count">
             {[d, h, m, s].map((v, i) => (
-              <div key={i}><b>{String(v).padStart(2, "0")}</b><small>{C.countdown.labels[i]}</small></div>
+              <Fragment key={i}>
+                {i > 0 && <span className="sep" aria-hidden="true">:</span>}
+                <div><b>{String(v).padStart(2, "0")}</b><small>{C.countdown.labels[i]}</small></div>
+              </Fragment>
             ))}
           </div>
         </Section>
 
+        {/* 6 · pink cloud → cream — farewell */}
         <footer className="foot">
           <Deco file="bouquet.jpg" className="bouquet" />
           <p className="bless gold">{C.footer.blessing}</p>
-          <Deco file="feather.jpg" className="feather" />
+          <Garland className="end" />
           <button className="btn ghost" onClick={replay}>{C.footer.replay}</button>
         </footer>
       </main>

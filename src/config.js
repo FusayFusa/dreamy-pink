@@ -60,7 +60,7 @@ paragraphs: [
     dateLabel: "التاريخ",
     dateValue: "السبت 26 ديسمبر 2026",
     timeLabel: "الساعة",
-    timeValue: "الرابعة مساءً (16:00)",
+    timeValue: "الرابعة مساءً 16:00)",
     venueLabel: "قاعة الاستقبال",
     venueValue: "Salle Relax Prestige, Bizerte, Tunisia",
     mapLabel: "عرض الموقع على الخريطة",
